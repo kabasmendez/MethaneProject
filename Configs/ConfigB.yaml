@@ -1,0 +1,68 @@
+ProjectName: MethaneProject
+ExperimentName: UnetConfigB
+FeatureConfig: ConfigB
+
+DataRoot: /data/databases/METHANE_DATASETS_TACOv2
+DatasetName: methaneset-s2-finetune
+
+OutputRoot: /data/users/kabasmen/MethaneProject/Outputs/Runs
+
+Seed: 42
+
+Split:
+  Train: 0.70
+  Val: 0.15
+  Test: 0.15
+
+Filters:
+  Sector: Oil and Gas
+  MaxCloudPercentage: 10
+  RequireObservable: true
+  RequireGeometry: true
+  RequirePlumeOnly: true
+
+Features:
+  - B8A
+  - B11
+  - B12
+  - NDSWIRI
+  - RatioB12B11
+  - RatioB12B8A
+  - MBMP
+  - MBMPPlus
+  - DualEnhancementB12B11
+
+Model:
+  Name: Unet
+  InputChannels: 9
+  BaseChannels: 32
+  EncoderChannels:
+    - 32
+    - 64
+    - 128
+    - 256
+  BottleneckChannels: 512
+  KernelSize: 3
+  Dropout: 0.10
+
+Training:
+  Epochs: 30
+  BatchSize: 4
+  LearningRate: 0.0001
+  Optimizer: Adam
+  Loss: BCEDice
+  NumWorkers: 0
+  PinMemory: true
+
+Logging:
+  UseWandB: false
+  Project: MethaneDetection
+  SaveExploratoryFigures: false
+  ShowFigures: true
+  SaveSummaryFigures: true
+
+Visualization:
+  ShowFigures: true
+  SaveExploratoryFigures: false
+  SaveSummaryFigures: false
+  NumberOfRandomSamples: 3  
